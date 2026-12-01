@@ -493,6 +493,167 @@ main{padding-top:clamp(14px,2vw,22px);padding-bottom:36px}
 }
 </style>
 
+
+<style id="8370-hero-music-notation">
+/* Notasi musik dekoratif modern di tengah banner; logo dan jam tetap pada posisi aslinya. */
+.hero-inner{isolation:isolate;position:relative}
+.hero-music-notation{
+  position:absolute;
+  z-index:1;
+  left:56%;
+  top:50%;
+  width:clamp(250px,34vw,440px);
+  height:auto;
+  aspect-ratio:620 / 190;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  opacity:.88;
+  filter:drop-shadow(0 0 9px rgba(112,225,193,.22)) drop-shadow(0 7px 13px rgba(0,0,0,.38));
+}
+.hero-music-notation svg{display:block;width:100%;height:100%;overflow:visible}
+.hero-music-notation::before{
+  content:"";position:absolute;inset:12% 8%;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(112,225,193,.20),rgba(183,243,74,.12) 42%,transparent 72%);
+  filter:blur(17px);animation:notationAura 5.8s ease-in-out infinite alternate;
+}
+.hero-music-notation .notation-shine{
+  animation:notationReflection 7s ease-in-out infinite;
+}
+.brand,.hero-clock{position:relative;z-index:2}
+@keyframes notationAura{from{opacity:.45;transform:scale(.9)}to{opacity:1;transform:scale(1.1)}}
+@keyframes notationReflection{
+  0%,48%{transform:translateX(-520px);opacity:0}
+  55%{opacity:.78}
+  78%{transform:translateX(760px);opacity:.68}
+  88%,100%{transform:translateX(760px);opacity:0}
+}
+@media(max-width:850px){
+  .hero-music-notation{left:57%;width:clamp(215px,38vw,315px);opacity:.58}
+}
+@media(max-width:620px){
+  .hero-music-notation{
+    left:50%;top:50%;width:clamp(170px,52vw,235px);
+    opacity:.36;
+  }
+  .hero-music-notation::before{filter:blur(12px)}
+}
+@media(max-width:380px){
+  .hero-music-notation{width:clamp(150px,49vw,185px);opacity:.30}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-music-notation::before,.hero-music-notation .notation-shine{animation:none!important}
+}
+</style>
+
+
+<style id="8370-hero-notation-silhouette">
+/* Notasi menjadi siluet latar banner; gradien dasar banner tetap dipertahankan. */
+.hero-inner{isolation:isolate;position:relative}
+.hero-music-notation{
+  left:50%;
+  top:50%;
+  width:clamp(330px,49vw,650px);
+  height:auto;
+  aspect-ratio:620 / 190;
+  transform:translate(-50%,-50%);
+  z-index:0;
+  opacity:.22;
+  filter:grayscale(1) brightness(.78) contrast(1.12)
+    drop-shadow(0 0 10px rgba(164,205,218,.18))
+    drop-shadow(0 0 22px rgba(112,225,193,.12));
+  mix-blend-mode:screen;
+}
+.hero-music-notation svg{display:block;width:100%;height:100%;overflow:hidden}
+.hero-music-notation::before{
+  inset:8% 5%;
+  background:radial-gradient(ellipse,rgba(177,205,218,.16),rgba(112,225,193,.08) 48%,transparent 74%);
+  filter:blur(20px);
+  animation:notationAura 6.5s ease-in-out infinite alternate;
+}
+.hero-music-notation .notation-shine{
+  opacity:0;
+  animation:notationReflection 7.5s ease-in-out infinite;
+}
+@keyframes notationReflection{
+  0%,48%{transform:translateX(-620px);opacity:0}
+  56%{opacity:.62}
+  78%{transform:translateX(820px);opacity:.52}
+  88%,100%{transform:translateX(820px);opacity:0}
+}
+.brand,.hero-clock{position:relative;z-index:2}
+@media(max-width:850px){
+  .hero-music-notation{left:50%;width:clamp(300px,66vw,510px);opacity:.17}
+}
+@media(max-width:620px){
+  .hero-music-notation{
+    left:50%;top:50%;width:clamp(250px,82vw,420px);
+    opacity:.14;
+  }
+  .hero-music-notation::before{filter:blur(14px);inset:10% 7%}
+}
+@media(max-width:380px){
+  .hero-music-notation{width:88vw;opacity:.12}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-music-notation::before,.hero-music-notation .notation-shine{animation:none!important}
+}
+</style>
+
+
+<style id="8370-banner-ambient-light-uiux">
+/* Banner ambient lighting: ornamen notasi dihilangkan, identitas dan warna dasar tetap. */
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(183,243,74,.16),transparent 34%),
+    radial-gradient(ellipse at 88% 88%,rgba(42,211,190,.22),transparent 38%),
+    radial-gradient(ellipse at 52% -35%,rgba(95,133,255,.20),transparent 48%),
+    linear-gradient(115deg,#101a2d 0%,#172943 54%,#102a35 100%) !important;
+  background-size:140% 140%;
+  animation:banner8370ColorDrift 18s ease-in-out infinite alternate;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-55% -35%;
+  pointer-events:none;
+  background:
+    linear-gradient(112deg,transparent 34%,rgba(112,225,193,.00) 41%,
+      rgba(112,225,193,.13) 47%,rgba(255,255,255,.22) 49%,
+      rgba(183,243,74,.10) 51%,transparent 58%),
+    radial-gradient(ellipse at 24% 48%,rgba(75,139,255,.16),transparent 32%),
+    radial-gradient(ellipse at 76% 55%,rgba(183,243,74,.12),transparent 30%);
+  background-size:100% 100%,100% 100%,100% 100%;
+  transform:translate3d(-18%,0,0) rotate(-5deg);
+  opacity:.82;
+  animation:banner8370LightSweep 12s ease-in-out infinite;
+}
+.hero-inner{position:relative;z-index:1;isolation:isolate}
+.hero .brand,.hero .hero-clock{z-index:2}
+.hero-music-notation{display:none!important}
+@keyframes banner8370ColorDrift{
+  0%{background-position:0% 30%}
+  100%{background-position:100% 70%}
+}
+@keyframes banner8370LightSweep{
+  0%,12%{transform:translate3d(-28%,0,0) rotate(-5deg);opacity:.38}
+  52%{opacity:.88}
+  88%,100%{transform:translate3d(28%,0,0) rotate(-5deg);opacity:.48}
+}
+@media(max-width:620px){
+  .hero{background-size:180% 180%;animation-duration:22s}
+  .hero::after{inset:-35% -75%;opacity:.62;animation-duration:15s}
+  .hero-inner{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero{animation:none!important}
+  .hero::after{animation:none!important;transform:none;opacity:.35}
+}
+</style>
+
 </head>
 <body>
 <header class="hero">
@@ -1253,4 +1414,111 @@ if (isSmallScreen()) setResponsiveView('list');
 }
 .brand-name{color:#fff!important}
 @media(max-width:520px){.brand-mark{font-size:12px!important;letter-spacing:-.06em}}
+</style>
+
+
+<style id="8370-dynamic-wave-reflection-ui">
+/* Siluet notasi dibuat lebih organik: garis staff mengalun, sementara nada bergerak halus. */
+.hero-music-notation{
+  overflow:visible;
+  opacity:.24;
+  filter:grayscale(1) brightness(.82) contrast(1.08)
+    drop-shadow(0 0 8px rgba(194,222,235,.22))
+    drop-shadow(0 0 20px rgba(112,225,193,.16));
+}
+.hero-music-notation svg{
+  overflow:visible;
+}
+.hero-music-notation svg > g:nth-of-type(1){
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:notationStaffFlow 9s ease-in-out infinite alternate;
+}
+.hero-music-notation svg > g:nth-of-type(2){
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:notationNotesDrift 7.5s ease-in-out infinite alternate;
+}
+.hero-music-notation::before{
+  inset:4% 3%;
+  background:
+    radial-gradient(ellipse at 48% 52%,rgba(218,235,245,.18),transparent 48%),
+    radial-gradient(ellipse at 70% 45%,rgba(112,225,193,.13),transparent 68%);
+  filter:blur(22px);
+  animation:notationAuraFlow 8s ease-in-out infinite alternate;
+}
+/* Pantulan cahaya diagonal seperti sapuan metalik pada siluet. */
+.hero-music-notation::after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:-22%;
+  bottom:-22%;
+  left:-34%;
+  width:24%;
+  pointer-events:none;
+  transform:skewX(-23deg);
+  opacity:0;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(225,244,255,.04) 22%,
+    rgba(235,249,255,.42) 48%,
+    rgba(112,225,193,.20) 62%,
+    transparent 100%);
+  filter:blur(5px);
+  mix-blend-mode:screen;
+  animation:notationLightSweep 9s cubic-bezier(.4,0,.2,1) infinite;
+}
+.hero-music-notation .notation-shine{
+  animation:notationReflection 9s ease-in-out infinite;
+}
+@keyframes notationStaffFlow{
+  0%{transform:translate3d(-5px,3px,0) skewY(-1.1deg) scaleY(.98)}
+  50%{transform:translate3d(3px,-2px,0) skewY(.8deg) scaleY(1.025)}
+  100%{transform:translate3d(7px,2px,0) skewY(-.7deg) scaleY(1)}
+}
+@keyframes notationNotesDrift{
+  0%{transform:translate3d(0,2px,0) rotate(-.25deg)}
+  50%{transform:translate3d(0,-3px,0) rotate(.25deg)}
+  100%{transform:translate3d(0,1px,0) rotate(-.15deg)}
+}
+@keyframes notationAuraFlow{
+  from{opacity:.48;transform:translateX(-2%) scale(.92)}
+  to{opacity:.92;transform:translateX(3%) scale(1.08)}
+}
+@keyframes notationLightSweep{
+  0%,43%{left:-34%;opacity:0}
+  49%{opacity:.78}
+  72%{left:112%;opacity:.55}
+  82%,100%{left:112%;opacity:0}
+}
+@keyframes notationReflection{
+  0%,44%{transform:translateX(-620px);opacity:0}
+  51%{opacity:.66}
+  75%{transform:translateX(820px);opacity:.48}
+  86%,100%{transform:translateX(820px);opacity:0}
+}
+/* Banner tetap seimbang: ornamen tidak menutupi identitas atau jam. */
+.brand,.hero-clock{z-index:3}
+@media(max-width:850px){
+  .hero-music-notation{width:clamp(290px,68vw,500px);opacity:.19}
+  .hero-music-notation::after{width:27%}
+}
+@media(max-width:620px){
+  .hero-music-notation{width:clamp(245px,84vw,410px);opacity:.15}
+  .hero-music-notation::before{filter:blur(15px)}
+  .hero-music-notation::after{filter:blur(7px);opacity:.7}
+}
+@media(max-width:380px){
+  .hero-music-notation{width:90vw;opacity:.13}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-music-notation svg > g:nth-of-type(1),
+  .hero-music-notation svg > g:nth-of-type(2),
+  .hero-music-notation::before,
+  .hero-music-notation::after,
+  .hero-music-notation .notation-shine{
+    animation:none!important;
+  }
+}
 </style>
