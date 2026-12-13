@@ -878,6 +878,47 @@ function transposeBody(body, steps, songId = currentId) {
   return body.split('\n').map(line => {
     const trimmed = line.trim();
 
+    // Lagu-lagu dengan notasi intro/label inline: proses chord setelah label,
+    // termasuk rangkaian chord yang dipisahkan tanda hubung atau titik.
+    const introFixSongIds = [3, 4, 23, 27, 34, 38, 54, 55, 64, 66];
+    if (introFixSongIds.includes(songId) && trimmed) {
+      const transposeChordGroup = token => {
+        const parts = token.split(/([.…-]+)/);
+        if (parts.length > 1 && parts.filter((_, i) => i % 2 === 0).filter(Boolean).every(isChordToken)) {
+          return parts.map((part, i) =>
+            i % 2 === 1 || !part ? part : transposeChordToken(part, steps)
+          ).join('');
+        }
+        return isChordToken(token) ? transposeChordToken(token, steps) : token;
+      };
+      const transposeChordSequence = text => {
+        let stopAtLyric = false;
+        return text.replace(/\S+/g, token => {
+          if (/^\d+x$/i.test(token) || /^[()[\]{}|,;]+$/.test(token)) return token;
+          const groupParts = token.split(/[.…-]+/).filter(Boolean);
+          const isGroup = /[.…-]/.test(token) && groupParts.length > 0 && groupParts.every(isChordToken);
+          if (!stopAtLyric && (isChordToken(token) || isGroup)) return transposeChordGroup(token);
+          stopAtLyric = true;
+          return token;
+        });
+      };
+
+      // Label berbentuk [Intro] / [Musik] yang diikuti chord pada baris sama.
+      const bracketLabel = line.match(/^(\s*)(\[[^\]]+\])(\s*)(.*)$/);
+      if (bracketLabel && bracketLabel[4].trim()) {
+        return bracketLabel[1] + bracketLabel[2] + bracketLabel[3] +
+          transposeChordSequence(bracketLabel[4]);
+      }
+      // Label tanpa kurung: Intro :, intro, Int., Musik :, dan sejenisnya.
+      const textLabel = line.match(/^(\s*)(Intro\s*:|Interlude\s*:|Int\.?|Musik\s*:|Outro\s*:|Intro|Outro)(\s+)(.*)$/i);
+      if (textLabel) {
+        return textLabel[1] + textLabel[2] + textLabel[3] +
+          transposeChordSequence(textLabel[4]);
+      }
+      // Baris chord saja atau baris lirik yang diawali rangkaian chord.
+      return transposeChordSequence(line);
+    }
+
     // Lagu 64: transposisikan notasi chord gabungan yang dipisahkan
     // tanda hubung/titik (contoh Am-C, Dm..G..C..Bb-A) tanpa menyentuh lirik.
     if (songId === 64 && trimmed) {
