@@ -895,6 +895,8 @@ function transposeBody(body, steps, songId = currentId) {
         let stopAtLyric = false;
         return text.replace(/\S+/g, token => {
           if (/^\d+x$/i.test(token) || /^[()[\]{}|,;]+$/.test(token)) return token;
+          // Pemisah chord berdiri sendiri tidak menghentikan transpose chord berikutnya.
+          if (/^[.…-]+$/.test(token)) return token;
           const groupParts = token.split(/[.…-]+/).filter(Boolean);
           const isGroup = /[.…-]/.test(token) && groupParts.length > 0 && groupParts.every(isChordToken);
           if (!stopAtLyric && (isChordToken(token) || isGroup)) return transposeChordGroup(token);
@@ -1085,6 +1087,16 @@ function renderLyrics(body, songId = currentId) {
           return escapeHtml(reffLabel[1]) +
             '<span class="lime-note">' + escapeHtml(reffLabel[2]) + '</span>' +
             escapeHtml(reffLabel[3]);
+        }
+      }
+
+      // Lagu 66 (Bunga Maaf): label "Int." hijau lemon dan semua chord setelahnya hijau.
+      if (songId === 66) {
+        const interlude = line.match(/^(\s*)(Int\.)(\s+)(.*)$/i);
+        if (interlude) {
+          return escapeHtml(interlude[1]) +
+            '<span class="lime-note">' + escapeHtml(interlude[2]) + '</span>' +
+            escapeHtml(interlude[3]) + renderNewSongChords(interlude[4]);
         }
       }
 
@@ -1655,4 +1667,5 @@ if (isSmallScreen()) setResponsiveView('list');
   }
 }
 </style>
+
 
