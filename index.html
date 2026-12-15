@@ -881,7 +881,7 @@ function transposeBody(body, steps, songId = currentId) {
 
     // Lagu-lagu dengan notasi intro/label inline: proses chord setelah label,
     // termasuk rangkaian chord yang dipisahkan tanda hubung atau titik.
-    const introFixSongIds = [3, 4, 23, 27, 34, 38, 54, 55, 64, 66];
+    const introFixSongIds = [3, 4, 23, 27, 34, 38, 54, 55, 64, 66, 67];
     if (introFixSongIds.includes(songId) && trimmed) {
       const transposeChordGroup = token => {
         const parts = token.split(/([.…-]+)/);
@@ -1036,7 +1036,7 @@ function renderLyrics(body, songId = currentId) {
     // Lagu 53-60: pewarnaan chord lebih menyeluruh, termasuk chord setelah
     // label bagian pada baris yang sama (mis. "[Intro] F") dan rangkaian
     // chord yang disambung tanda hubung (mis. "C-Dm-Em").
-    if ((songId >= 53 && songId <= 60) || songId === 64 || songId === 66) {
+    if ((songId >= 53 && songId <= 60) || songId === 64 || songId === 66 || songId === 67) {
       const renderNewSongChords = text => {
         const matches = [...text.matchAll(/\S+/g)];
         const isChordGroup = token => {
